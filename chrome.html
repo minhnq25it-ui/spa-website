@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spa Serenity Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins'}
+body{background:#fff;color:#333;overflow-x:hidden}
+
+/* HEADER */
+header{
+ position:fixed;
+ width:100%;
+ top:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 60px;
+ background:rgba(255,255,255,0.9);
+ backdrop-filter:blur(10px);
+ z-index:1000;
+ box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{font-size:24px;font-weight:700;color:#ff7f7f}
+
+nav a{
+ margin:0 15px;
+ text-decoration:none;
+ color:#333;
+ font-weight:500;
+ position:relative;
+}
+
+nav a::after{
+ content:'';
+ width:0;
+ height:2px;
+ background:#ff7f7f;
+ position:absolute;
+ bottom:-5px;
+ left:0;
+ transition:0.3s;
+}
+nav a:hover::after{width:100%}
+
+.btn{
+ background:linear-gradient(45deg,#ff7f7f,#ffb6b6);
+ border:none;
+ padding:10px 20px;
+ border-radius:25px;
+ color:white;
+ cursor:pointer;
+ transition:0.3s;
+}
+.btn:hover{transform:scale(1.1)}
+
+/* HERO */
+.hero{
+ height:100vh;
+ background:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874') center/cover;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.overlay{
+ background:rgba(0,0,0,0.6);
+ backdrop-filter:blur(12px);
+ padding:50px;
+ border-radius:25px;
+ color:white;
+ text-align:center;
+ width:90%;
+ max-width:600px;
+ animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(40px)}
+ to{opacity:1}
+}
+
+.overlay h1{font-size:40px;margin-bottom:10px}
+.overlay p{margin-bottom:25px}
+
+/* FORM */
+.booking input,.booking select{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border:none;
+ border-radius:12px;
+}
+
+.booking button{
+ width:100%;
+ padding:12px;
+ border:none;
+ border-radius:12px;
+ background:#ff7f7f;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ transition:0.3s;
+}
+.booking button:hover{background:#ff5c5c}
+
+/* FEATURES */
+.features{
+ display:flex;
+ justify-content:center;
+ gap:30px;
+ padding:100px 20px;
+}
+
+.features div{
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ width:220px;
+ text-align:center;
+ box-shadow:0 15px 30px rgba(0,0,0,0.1);
+ transition:0.4s;
+}
+.features div:hover{
+ transform:translateY(-15px) scale(1.05);
+}
+
+/* SERVICES */
+.services{
+ padding:100px 20px;
+ text-align:center;
+}
+
+.cards{
+ display:flex;
+ justify-content:center;
+ gap:30px;
+ margin-top:40px;
+ flex-wrap:wrap;
+}
+
+.card{
+ width:280px;
+ border-radius:20px;
+ overflow:hidden;
+ background:white;
+ box-shadow:0 15px 30px rgba(0,0,0,0.1);
+ transition:0.4s;
+}
+
+.card:hover{
+ transform:scale(1.08) rotate(1deg);
+}
+
+.card img{
+ width:100%;
+ height:200px;
+ object-fit:cover;
+}
+
+.card p{
+ padding:15px;
+ font-weight:600;
+}
+
+/* PROMO */
+.promo{
+ background:linear-gradient(45deg,#ff7f7f,#ffc0c0);
+ color:white;
+ text-align:center;
+ padding:100px 20px;
+}
+
+.promo h1{
+ font-size:50px;
+ animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.1)}
+ 100%{transform:scale(1)}
+}
+
+/* REVIEW */
+.review{
+ padding:100px 20px;
+ text-align:center;
+ font-size:18px;
+}
+
+/* FOOTER */
+footer{
+ background:#222;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
+
+/* SCROLL ANIMATION */
+.hidden{
+ opacity:0;
+ transform:translateY(50px);
+ transition:all 1s;
+}
+.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Spa Serenity</div>
+<nav>
+<a href="#">Trang Chủ</a>
+<a href="#">Dịch Vụ</a>
+<a href="#">Ưu Đãi</a>
+<a href="#">Liên Hệ</a>
+<button class="btn">Đăng Nhập</button>
+</nav>
+</header>
+
+<section class="hero">
+<div class="overlay">
+<h1>Đặt Lịch Spa Cao Cấp</h1>
+<p>Trải nghiệm thư giãn đẳng cấp 5⭐</p>
+
+<form class="booking">
+<input placeholder="Họ & Tên">
+<select>
+<option>Massage</option>
+<option>Chăm sóc da</option>
+<option>Gói toàn thân</option>
+</select>
+<input type="date">
+<input type="time">
+<button>ĐẶT LỊCH NGAY</button>
+</form>
+</div>
+</section>
+
+<section class="features hidden">
+<div><h3> Cao Cấp</h3><p>Dịch vụ 5 sao</p></div>
+<div><h3> Chuyên Gia</h3><p>Top chuyên viên</p></div>
+<div><h3>🪷 Thư Giãn</h3><p>Không gian luxury</p></div>
+</section>
+
+<section class="services hidden">
+<h2>Dịch Vụ Nổi Bật</h2>
+<div class="cards">
+<div class="card"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03"><p>Massage</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1596178060671-7a80dc8059ea"><p>Chăm sóc da</p></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874"><p>Toàn thân</p></div>
+</div>
+</section>
+
+<section class="promo hidden">
+<h2>Ưu Đãi Đặc Biệt</h2>
+<h1>GIẢM 30%</h1>
+<p>Đặt ngay hôm nay</p>
+<button class="btn">ĐẶT NGAY</button>
+</section>
+
+<section class="review hidden">
+<h2>Khách hàng nói gì?</h2>
+<p>“Dịch vụ quá tuyệt vời, cực kỳ thư giãn!”</p>
+<strong>- Lan Anh</strong>
+</section>
+
+<footer>
+© 2026 Spa Serenity Premium
+</footer>
+
+<script>
+// SCROLL ANIMATION
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+  }
+ });
+});
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
